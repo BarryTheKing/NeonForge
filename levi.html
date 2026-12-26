@@ -1,0 +1,30 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeviLauncher Modları — NeonForge</title>
+<style>
+:root{--bg:#eef3ff;--c:#fff;--t:#14213d;--l:#d5dff2;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#121a3a;--c:#1e2852;--t:#eef3ff;--l:#2d3763}}
+body{margin:0 auto;max-width:900px;padding:16px;background:var(--bg);color:var(--t);font:16px system-ui}
+input,select,button{font:inherit;padding:9px 13px;background:var(--c);color:var(--t);border:2px solid var(--l)}
+.on{background:#3b5bdb;color:#fff}.f{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#q{flex:1;min-width:180px}
+article{background:var(--c);padding:14px;margin:10px 0;box-shadow:0 5px 0 var(--l)}a{color:#5573f0;font-weight:700}h2,p{margin:0 0 6px}
+</style>
+<a href="./">← NeonForge</a><h1>LeviLauncher Modları</h1>
+<div class="f"><button data-p="">Tümü</button><button data-p="Android">Android</button><button data-p="Windows">Windows</button></div>
+<div class="f"><input id="q" placeholder="Mod ara..."><select id="s" aria-label="Sırala"><option value="a">Ad A–Z</option><option value="z">Ad Z–A</option><option value="p">Platforma göre</option></select></div>
+<div id="g"></div>
+<script>
+const M=[
+['LeviLauncher (Android)','Android','LiteLDev','Android için resmi başlatıcı. Oyunun Google Play sürümü gerekir.','https://github.com/LiteLDev/LeviLaunchroid'],
+['LeviLauncher (Windows)','Windows','LiteLDev','Windows için resmi başlatıcı.','https://github.com/LiteLDev/LeviLauncher/releases'],
+['TaCZ Bedrock Android','Android','Topluluk portu (katkı verenler arasında MrPokeG)','.levipack ve .mcaddon gerekir.','https://github.com/definitelynotyhuri-lab/TACZ-Bedrock-Android'],
+['Better Brightness','Android','MrPokeG','FullBright ekleyen LeviLauncher modu.','https://github.com/MrPokeG/Better-Brightness'],
+['YsmBedrock','Windows','XiaViolet','Model modu. Belirli oyun ve LeviLamina sürümü ister.','https://github.com/XiaViolet/YsmBedrock/releases'],
+['LeviMC sitesi','Android,Windows','LeviMC','Diğer modlar ve belgeler.','https://levimc.org/']];
+let p='';const $=i=>document.getElementById(i);
+function draw(){const q=$('q').value.toLocaleLowerCase('tr'),s=$('s').value;
+const r=M.filter(m=>m[1].includes(p)&&(m[0]+m[2]+m[3]).toLocaleLowerCase('tr').includes(q)).sort((a,b)=>s=='p'?a[1].localeCompare(b[1]):a[0].localeCompare(b[0],'tr')*(s=='z'?-1:1));
+$('g').innerHTML=r.map(m=>`<article><h2>${m[0]}</h2><p>${m[1].replace(',',' ve ')} · ${m[2]}</p><p>${m[3]}</p><a href="${m[4]}" target="_blank" rel="noopener">Sayfayı aç ↗</a></article>`).join('')||'<p>Sonuç yok.</p>';
+document.querySelectorAll('[data-p]').forEach(b=>b.className=b.dataset.p==p?'on':'')}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{p=b.dataset.p;draw()});
+$('q').oninput=$('s').onchange=draw;draw();
+</script></html>

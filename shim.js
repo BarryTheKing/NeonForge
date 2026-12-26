@@ -29,10 +29,23 @@ async function art(){
     }
   }catch(e){}
 }
+// Elle eklenen modlar: ad, kimlik, platform, yapımcı, indirme, sürüm, yükleyici, adres, açıklama
+const EXTRA=[
+['Mosaic Skin Deep','mosaic-skin-deep','Bedrock','ClawProductions',236179,'26.71','Bedrock Addon','https://www.curseforge.com/minecraft-bedrock/addons/mosaic-skin-deep','Kendi skinin piksellere ayrılır; moba veya bloğa dönüşebilirsin.'],
+['Skin Deep','skin-deep','Java','sh4de0',0,'1.21.1','Fabric','https://www.curseforge.com/minecraft/mc-mods/skin-deep','Vücudun skin piksellerinden oluşan küplere ayrılır.'],
+['[TaCZ] Timeless and Classics Zero','timeless-and-classics-zero','Java','TaCZ Team',0,'1.20.1','Forge','https://modrinth.com/mod/timeless-and-classics-zero','Özelleştirilebilir orijinal Java silah modu.','SzzJttH8','https://cdn.modrinth.com/data/SzzJttH8/fd27766d2bb8390d284696b1dbd358f87e081439_96.webp'],
+['TaCZ Bedrock Android','tacz-bedrock-android','Bedrock','Topluluk portu',0,'-','Bedrock Addon','https://github.com/definitelynotyhuri-lab/TACZ-Bedrock-Android','TaCZ’nin LeviLauncher ile çalışan gayriresmi Android portu.']
+].map(([title,slug,platform,by,downloads,v,loader,url,d,mr,icon])=>{
+  const g=[platform+' '+v],day='2026-12-27',cat=slug.includes('tacz')||mr?'Silah & Zırh':'Harita & Arayüz';
+  return{id:'x-'+slug,title,slug,summary:d,description:d,platform,category:cat,loaders:[loader],supportedVersionGroups:g,
+  versions:[{version:v,mcVersions:g,loader,fileName:slug,fileFormat:platform=='Java'?'.jar':'.mcaddon',sizeMB:1,releaseDate:day}],
+  authorName:by,authorId:'x-'+slug,authorVerified:false,downloads,baseRating:4.5,featured:false,createdAt:day,updatedAt:day,coverTheme:'emerald',coverMotif:'tech',iconUrl:icon,externalUrl:url,source:mr?'modrinth':'curseforge',modrinthProjectId:mr,tags:[cat],highlights:[],reviews:[]};
+});
+addEventListener('DOMContentLoaded',()=>document.body.insertAdjacentHTML('beforeend','<a href="levi.html" style="position:fixed;left:14px;bottom:66px;z-index:60;padding:10px 14px;background:#14213d;color:#fff;font:600 14px sans-serif;text-decoration:none">LeviLauncher Modları</a>'));
 async function list(){
   await art();
   const q=(t,n,o=0)=>get(`search?limit=${n}&offset=${o}&index=downloads&facets=${encodeURIComponent(`[["project_type:${t}"]]`)}`);
-  try{const[a,b,c]=await Promise.all([q('mod',100),q('shader',60),q('mod',100,100)]);return json({live:true,mods:[...a.hits,...b.hits,...c.hits].map(mod)})}catch(e){return json({live:false,mods:[]})}
+  try{const[a,b,c]=await Promise.all([q('mod',100),q('shader',60),q('mod',100,100)]);return json({live:true,mods:[...EXTRA,...[...a.hits,...b.hits,...c.hits].filter(h=>h.project_id!="SzzJttH8").map(mod)]})}catch(e){return json({live:true,mods:EXTRA})}
 }
 async function download(id){
   try{const v=(await get(`project/${id}/version`))[0],f=v.files.find(x=>x.primary)||v.files[0];
