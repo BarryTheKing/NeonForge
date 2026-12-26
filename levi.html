@@ -1,30 +1,133 @@
 <!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LeviLauncher Modları — NeonForge</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600&family=Fredoka:wght@600&family=Nunito:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef3ff;--c:#fff;--t:#14213d;--l:#d5dff2;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#121a3a;--c:#1e2852;--t:#eef3ff;--l:#2d3763}}
-body{margin:0 auto;max-width:900px;padding:16px;background:var(--bg);color:var(--t);font:16px system-ui}
-input,select,button{font:inherit;padding:9px 13px;background:var(--c);color:var(--t);border:2px solid var(--l)}
-.on{background:#3b5bdb;color:#fff}.f{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#q{flex:1;min-width:180px}
-article{background:var(--c);padding:14px;margin:10px 0;box-shadow:0 5px 0 var(--l)}a{color:#5573f0;font-weight:700}h2,p{margin:0 0 6px}
+:root{--bg:#090a0f;--c:#12141c;--t:#f1f5f9;--l:#242838;--a:#00f0ff;--b:#00ff88;--on:#04121a;--r:16px;--hf:Outfit;--bf:'Plus Jakarta Sans';color-scheme:dark}
+.light{--bg:#bfe6ff;--c:#fff;--t:#0f172a;--l:#d5e3ee;--a:#0284c7;--b:#059669;--on:#fff;color-scheme:light}
+.v{--bg:#121a3a;--c:#1e2852;--t:#eef3ff;--l:#2d3763;--a:#5573f0;--b:#5573f0;--on:#fff;--r:2px;--hf:Fredoka;--bf:Nunito}
+.v.light{--bg:#eef3ff;--c:#fff;--t:#14213d;--l:#d5dff2;--a:#3b5bdb;--b:#3b5bdb}
+body{margin:0 auto;max-width:960px;padding:16px;font:16px var(--bf),sans-serif;color:var(--t)}
+html{background:var(--bg)}.v:not(.light){background:#121a3a radial-gradient(circle,#ffffff30 1.6px,transparent 2.2px) 0 0/173px 98px}
+h1,h2,h3,button{font-family:var(--hf),sans-serif;margin:0 0 6px}p{margin:0 0 6px}a{color:var(--a);font-weight:700}
+h1{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;color:transparent}
+input,select,button{font-size:15px;padding:9px 13px;background:var(--c);color:var(--t);border:1px solid var(--l);border-radius:var(--r);cursor:pointer}
+.on,article button{background:linear-gradient(90deg,var(--a),var(--b));color:var(--on);border:0}
+.v button{box-shadow:0 4px 0 #0003}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#q{flex:1;min-width:180px}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+article{display:flex;flex-direction:column;gap:8px;background:var(--c);border:1px solid var(--l);border-radius:var(--r);padding:16px;cursor:pointer;transition:transform .2s,border-color .2s}
+article:hover{transform:translateY(-4px);border-color:var(--a)}.v article{box-shadow:0 5px 0 var(--l)}article button{margin-top:auto}
+.i{width:56px;height:56px;border-radius:var(--r);display:grid;place-items:center;color:#fff;font:800 26px var(--hf),sans-serif}
+.b{display:inline-block;padding:3px 10px;margin-right:6px;border-radius:var(--r);background:var(--l);font-size:13px}
+dialog{background:var(--c);color:var(--t);border:1px solid var(--l);border-radius:var(--r);width:min(620px,90vw);line-height:1.6}
+
+#g{display:block}body{max-width:1150px}.w{display:grid;grid-template-columns:220px 1fr;gap:18px}@media(max-width:700px){.w{grid-template-columns:1fr}}
+aside label{display:flex;gap:8px;padding:5px 0;cursor:pointer}aside label small{margin-left:auto}
+.r{display:flex;gap:14px;padding:14px;border-bottom:1px solid var(--l);cursor:pointer}.r:hover{background:var(--c)}
+.r img,.h img{width:76px;height:76px;border-radius:var(--r);background:var(--l)}.r .m{flex:1;min-width:0}.h{display:flex;gap:14px;align-items:center}
+pre{white-space:pre-wrap;font:14px var(--bf),sans-serif;max-height:45vh;overflow:auto}
 </style>
-<a href="./">← NeonForge</a><h1>LeviLauncher Modları</h1>
-<div class="f"><button data-p="">Tümü</button><button data-p="Android">Android</button><button data-p="Windows">Windows</button></div>
-<div class="f"><input id="q" placeholder="Mod ara..."><select id="s" aria-label="Sırala"><option value="a">Ad A–Z</option><option value="z">Ad Z–A</option><option value="p">Platforma göre</option></select></div>
-<div id="g"></div>
+<div class="f"><a href="./" style="margin-right:auto">← NeonForge</a><button id="ui"></button><button id="th" aria-label="Açık veya koyu mod">🌓</button></div>
+<h1>Kaynaklar</h1><p id="n"></p>
+<div class="w"><aside><h3>Platform</h3><div id="pf"></div><h3>Etiketler</h3><div id="tg"></div></aside>
+<main><div class="f"><input id="q" placeholder="Mod veya yapımcı ara..."><select id="s" aria-label="Sırala"><option value="p">Popülerlik</option><option value="a">Ad A–Z</option></select></div><div id="g"></div><div class="f"><button id="pr">←</button><span id="pg"></span><button id="nx">→</button></div></main></div>
+<dialog id="d"></dialog>
 <script>
-const M=[
-['LeviLauncher (Android)','Android','LiteLDev','Android için resmi başlatıcı. Oyunun Google Play sürümü gerekir.','https://github.com/LiteLDev/LeviLaunchroid'],
-['LeviLauncher (Windows)','Windows','LiteLDev','Windows için resmi başlatıcı.','https://github.com/LiteLDev/LeviLauncher/releases'],
-['TaCZ Bedrock Android','Android','Topluluk portu (katkı verenler arasında MrPokeG)','.levipack ve .mcaddon gerekir.','https://github.com/definitelynotyhuri-lab/TACZ-Bedrock-Android'],
-['Better Brightness','Android','MrPokeG','FullBright ekleyen LeviLauncher modu.','https://github.com/MrPokeG/Better-Brightness'],
-['YsmBedrock','Windows','XiaViolet','Model modu. Belirli oyun ve LeviLamina sürümü ister.','https://github.com/XiaViolet/YsmBedrock/releases'],
-['LeviMC sitesi','Android,Windows','LeviMC','Diğer modlar ve belgeler.','https://levimc.org/']];
-let p='';const $=i=>document.getElementById(i);
-function draw(){const q=$('q').value.toLocaleLowerCase('tr'),s=$('s').value;
-const r=M.filter(m=>m[1].includes(p)&&(m[0]+m[2]+m[3]).toLocaleLowerCase('tr').includes(q)).sort((a,b)=>s=='p'?a[1].localeCompare(b[1]):a[0].localeCompare(b[0],'tr')*(s=='z'?-1:1));
-$('g').innerHTML=r.map(m=>`<article><h2>${m[0]}</h2><p>${m[1].replace(',',' ve ')} · ${m[2]}</p><p>${m[3]}</p><a href="${m[4]}" target="_blank" rel="noopener">Sayfayı aç ↗</a></article>`).join('')||'<p>Sonuç yok.</p>';
-document.querySelectorAll('[data-p]').forEach(b=>b.className=b.dataset.p==p?'on':'')}
-document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{p=b.dataset.p;draw()});
-$('q').oninput=$('s').onchange=draw;draw();
+const M=`[TaCZ] Timeless and Classics Zero|MRUIAW|W|217|equipment|Java TaCZ 1.2.0 portu (LeviLamina). Windows x64.
+TaCZ Bedrock Android|definitelynotyhuri-lab|A|0|equipment|TaCZ’nin topluluk Android portu.
+LeviLauncher Android|LiteLDev|A|0|launcher|Android için resmi başlatıcı.
+LeviLauncher Windows|LiteLDev|W|0|launcher|Windows için resmi başlatıcı.
+LegacyScriptEngine|LiteLDev||2100|library|LeviLamina’da LLSE eklentilerini çalıştırır.
+BedrockTools|QYCottage|A|1200|hud visual|Yardımcı, HUD ve görsel modüller.
+Glacie|GlacieTeam||857|multiversion|Sunucu için çoklu sürüm desteği.
+LeviOptimize|LiteLDev||844|optimization|İstemci ve sunucu performans modu.
+LHolo|MarmieQi||337|visual utility|İstemci tarafında yapı şeması projeksiyonu.
+Playback|wo55555||301|replay|Kayıt ve sinematik kamera ile tekrar modu.
+BedrockServerClientInterface|OEOTYAN||297|library|İstemci ve sunucu arayüzü.
+BackupHelper|ShrBox||165|server|Yedeklemeyi kolaylaştırır.
+YsmBedrock|XiaViolet|W|147|utility|Yes Steve Model’in gayriresmi Windows portu.
+LeviAntiCheat|LiteLDev||133|server|LeviLamina için hile koruması.
+SplitScreenMod|SnakyWarrior|W|114|utility|4 oyuncuya kadar bölünmüş ekran.
+CALL|superx101|A|94|building|Basit inşaat aracı.
+Tessera|AFAlimru||82|library visual|Java kaynak paketi özellikleri.
+Do a Barrel Roll|theaddonn||64|gameplay|Elytra ile tam eksenli uçuş.
+LLLayerRidge|Cascatelle||60|visual|Uzak mesafe görüntüleme (LOD).
+AppleSkin|dip-playzzz|A|37|utility visual|Açlık ve doygunluk önizlemesi.
+LeviTunes|dip-playzzz|A|37|utility audio|Oyun içi müzik çalar.
+Ampere-lite|dip-playzzz||37|utility visual|Mobil ekran kartları için uyarlanır çözünürlük.
+Aurelis Lyra|TerserahGw||37|audio visual|Müzik çalar ve görsel efektler.
+HologramLib|leckseyr||30|library|Hologram gösterim kütüphanesi.
+Neat|sh-ayu|AW|23|utility visual|Canlıların üstünde can barı.
+TrajectoryPreview|VENOM-P2-GM|A|23|utility|Atışların yolunu gösterir.
+Uranium Client|Thakurlavish0|A|23|hud visual|PvP, HUD ve görüntü modülleri.
+Sodium+|rahafburghli-wq|W|23|optimization|OpenGL performans modu.
+Dynamic Brightness|indpriyanshuraj|A|19|visual|Boyuta göre parlaklık.
+BetterF3|VENOM-P2-GM|A|10|hud|F3 bilgi ekranı.
+BetterTools|VENOM-P2-GM|A|10|hud visual|Yardımcı ve görsel modüller.
+3D Skin Layers|RealBatu20|A|10|visual cosmetic|Skinlere 3B dış katman.
+DxrkEmotes|RealBatu20|A|10|visual|Emotecraft animasyonları.
+HingePolish|RealBatu20|A|10|visual|Kapı ve kapak animasyonları.
+Enhanced Falling Trees|RealBatu20|A|10|gameplay visual|Ağaçları animasyonla devirir.
+Force Sleep Monsters Nearby|RealBatu20|A|10|gameplay|Canavar yakındayken uyuma.
+Cosmix|Zxwmwmwm|A|10|visual cosmetic|Pelerin, kanat ve görünüm ayarları.
+ZxGFX|Zxwmwmwm|A|10|visual|Renk, ışık ve su efektleri.
+ZxWorldoutline|Zxwmwmwm|A|10|visual|Blok kenarlarını çizer.
+ZxAchievements|Zxwmwmwm|A|10|utility|Hileli dünyalarda başarımları açık tutar.
+LeviRec|Zxwmwmwm|A|10|utility|Oynanış ve ses kaydı.
+Screen stretch|Zxwmwmwm|A|10|visual|HUD bozulmadan görüntüyü esnetir.
+BlockFlow|Zxwmwmwm|A|10|visual|Blok yerleştirme animasyonu.
+FreeLook|dekster276-a11y|A|10|hud visual|Serbest kamera bakışı.
+RiftView|dekster276-a11y|A|10|visual|Nether portalı 3B önizlemesi.
+Levi Freecam|GamingPrince76|A|10|utility|Serbest kamera.
+AirSwing|Viablecobra|A|10|combat|Dokunmatikte havaya vurma.
+ViableVeinCapatitor|Viablecobra|A|10|utility|Damar ve ağaç kazma.
+NoCubes|bamdaniyanaresh-png|A|10|visual|Yumuşak arazi.
+Proximity-Voice-Chat|bamdaniyanaresh-png|A|10|utility|Yakınlık sesli sohbeti.
+TickCommand|Thakurlavish0|A|10|gameplay|Java tarzı tick komutları.
+Better Third Person|Electrocharge|A|10|visual camera|Serbest üçüncü şahıs kamerası.
+LegalBedrockCosmos-LL|zhyion071|A|10|cosmetic|Yeni pelerin ve skin paketleri.
+BETTER HITBOX VISUALIZATION|CometwoGaming-dev|A|10|visual|Varlık vuruş kutularını gösterir.
+CubemapBin|Trenvyx|A|10|visual|Gökyüzü küp görünümünü düzeltir.
+Vanilla Notebook|catnotanyone|A|10|utility|Oyun içi defter.
+Rock's Simple Storage|wzyyyyyyy||9|storage|Aranabilir depo ağı.
+MagicStar|MagicStarMC||7|server|Sunucular için protokol uyumu.
+ChristmasChests|Trenvyx|A|6|visual|Sandıklara yılbaşı dokusu.
+Event's Armor Hud|EventCoreMc|A|6|hud|Zırh göstergesi.
+crossbind|Maskviva||6|server|Farklı sürümdeki istemcileri bağlar.
+Anti Bot|tutinoko2048||5|server|Spam botları atar.`.split('\n').map(l=>{const[n,a,p,v,t,d]=l.split('|');return{n,a,p,v:+v,t:t.split(' '),d}});
+const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const PF={A:'Android',W:'Windows'},sel={p:new Set,t:new Set};let page=0;
+const box=(k,v,l,c)=>`<label><input type="checkbox" data-k="${k}" value="${v}">${l}<small>${c}</small></label>`;
+$('pf').innerHTML=Object.entries(PF).map(([k,l])=>box('p',k,l,M.filter(m=>m.p.includes(k)).length)).join('');
+$('tg').innerHTML=[...new Set(M.flatMap(m=>m.t))].sort().map(t=>box('t',t,'#'+t,M.filter(m=>m.t.includes(t)).length)).join('');
+const img=m=>`<img src="https://github.com/${m.a}.png?size=152" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;
+const chips=m=>[...[...m.p].map(x=>PF[x]),...m.t.map(t=>'#'+t)].map(x=>`<span class="b">${x}</span>`).join('');
+function draw(){
+const q=$('q').value.toLocaleLowerCase('en'),r=M.filter(m=>(m.n+' '+m.a).toLocaleLowerCase('en').includes(q)&&(!sel.p.size||[...sel.p].some(x=>m.p.includes(x)))&&(!sel.t.size||m.t.some(t=>sel.t.has(t))))
+.sort((a,b)=>$('s').value=='p'?b.v-a.v:a.n.localeCompare(b.n));
+const last=Math.max(0,Math.ceil(r.length/20)-1);page=Math.min(page,last);
+$('n').textContent=r.length+' / '+M.length+' kaynak';$('pg').textContent=(page+1)+' / '+(last+1);$('pr').disabled=!page;$('nx').disabled=page==last;
+$('g').innerHTML=r.slice(page*20,page*20+20).map(m=>`<div class="r" tabindex="0" data-i="${M.indexOf(m)}">${img(m)}<div class="m"><h3>${e(m.n)} <small>By ${m.a}</small></h3><p>${e(m.d)}</p>${chips(m)}</div><div>${m.v?'🔥 '+m.v:''}</div></div>`).join('')||'<p>Sonuç yok.</p>';
+}
+async function open_(m){
+const tacz=m.a=='MRUIAW';
+$('d').innerHTML=`<form method="dialog"><button>✕</button></form><div class="h">${img(m)}<div><h2>${e(m.n)}</h2><p>By ${m.a}</p></div></div><p>${e(m.d)}</p><p>${chips(m)}</p><p><a target="_blank" rel="noopener" href="${tacz?'https://levimc.org/mods/github.com/MRUIAW/TACZ-Bedrock/':'https://levimc.org/mods/'}">levimc.org</a> · <a id="gh" target="_blank" rel="noopener" href="https://github.com/${m.a}">GitHub</a></p><pre id="rm">GitHub’dan bilgiler yükleniyor…</pre>`;
+$('d').showModal();const rm=$('rm'),gh=$('gh'),api='https://api.github.com/';
+try{
+let repo=tacz?'MRUIAW/TACZ-Bedrock':m.a=='definitelynotyhuri-lab'?m.a+'/TACZ-Bedrock-Android':m.n=='LeviLauncher Android'?'LiteLDev/LeviLaunchroid':m.n=='LeviLauncher Windows'?'LiteLDev/LeviLauncher':'';
+if(!repo){const j=await(await fetch(api+'search/repositories?q='+encodeURIComponent(m.n.replace(/[^\w ]/g,'')+' user:'+m.a))).json();repo=j.items?.[0]?.full_name}
+if(!repo)throw 0;
+const res=await fetch(api+'repos/'+repo+'/readme',{headers:{Accept:'application/vnd.github.raw+json'}});if(!res.ok)throw 0;
+const text=await res.text();gh.href='https://github.com/'+repo+'/releases';gh.textContent='GitHub’dan indir';
+rm.textContent=text.replace(/<[^>]+>|!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/\n{3,}/g,'\n\n').trim();
+}catch(x){rm.textContent='README alınamadı. Yukarıdaki bağlantılardan bakabilirsin.'}
+}
+document.querySelector('aside').onchange=ev=>{const c=ev.target,s=sel[c.dataset.k];c.checked?s.add(c.value):s.delete(c.value);page=0;draw()};
+$('q').oninput=$('s').onchange=()=>{page=0;draw()};$('pr').onclick=()=>{page--;draw()};$('nx').onclick=()=>{page++;draw()};
+$('g').onclick=$('g').onkeydown=ev=>{if(ev.type=='keydown'&&ev.key!='Enter')return;const r=ev.target.closest('.r');if(r)open_(M[r.dataset.i])};
+const get=k=>{try{return localStorage[k]}catch(e){}},put=(k,v)=>{try{localStorage[k]=v}catch(e){}},root=document.documentElement;
+function look(){const v=get('nfVanilla')=='1';root.classList.toggle('v',v);root.classList.toggle('light',get('nfLeviLight')=='1');$('ui').textContent=v?'Vanillistic UI':'NeonForge UI'}
+$('ui').onclick=()=>{put('nfVanilla',get('nfVanilla')=='1'?'0':'1');look()};
+$('th').onclick=()=>{put('nfLeviLight',get('nfLeviLight')=='1'?'0':'1');look()};
+look();draw();
 </script></html>
