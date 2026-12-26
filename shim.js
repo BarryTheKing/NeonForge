@@ -15,7 +15,22 @@ function mod(h){
   authorName:h.author,authorId:'mr-'+h.author,authorVerified:false,downloads:h.downloads,baseRating:4.5,featured:false,createdAt:h.date_created.slice(0,10),updatedAt:date,
   coverTheme:c[2],coverMotif:c[1],iconUrl:h.icon_url||undefined,bannerUrl:h.featured_gallery||h.gallery?.[0]||undefined,externalUrl:`https://modrinth.com/${h.project_type}/${h.slug}`,source:'modrinth',modrinthProjectId:h.project_id,tags:[c[0],...loaders.slice(0,2)],highlights:[],reviews:[]};
 }
+// Resmi olmayan Java modlarının logo ve kapağını Modrinth'ten tamamlar.
+async function art(){
+  const k=x=>x.toLowerCase().replace(/\(.*?\)|[^a-z0-9]/g,''),need=(window.__nf||[]).filter(m=>m.noArt&&m.platform=='Java');
+  if(!need.length)return;
+  try{const found=await get('projects?ids='+encodeURIComponent(JSON.stringify(need.map(m=>m.slug))));
+    for(const m of need){
+      const p=found.find(p=>p.slug==m.slug&&(k(p.title).includes(k(m.title))||k(m.title).includes(k(p.title))));
+      if(!p)continue;
+      if(m.noIcon&&p.icon_url)m.iconUrl=p.icon_url;
+      const g=p.gallery?.find(x=>x.featured)||p.gallery?.[0];if(m.noBan&&g)m.bannerUrl=g.url;
+      m.noArt=false;
+    }
+  }catch(e){}
+}
 async function list(){
+  await art();
   const q=(t,n,o=0)=>get(`search?limit=${n}&offset=${o}&index=downloads&facets=${encodeURIComponent(`[["project_type:${t}"]]`)}`);
   try{const[a,b,c]=await Promise.all([q('mod',100),q('shader',60),q('mod',100,100)]);return json({live:true,mods:[...a.hits,...b.hits,...c.hits].map(mod)})}catch(e){return json({live:false,mods:[]})}
 }
